@@ -1,5 +1,5 @@
-#ifndef UTIL_H
-#define UTIL_H
+#ifndef MINIDOCK_UTIL_H
+#define MINIDOCK_UTIL_H
 
 #if defined(__GNUC__)
 #define PRINTF_LIKE(f,a)__attribute__((format(printf,f,a)))
