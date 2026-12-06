@@ -11,7 +11,7 @@ int write_file(const char *path,const char *data){
 	long fd = syscall(SYS_openat,AT_FDCWD,path,O_WRONLY,0);
 	if(fd<0)return 1;
 	size_t left_to_write = strlen(data);
-	char *char_ptr = data;
+	const char *char_ptr = data;
 	while(left_to_write>0){
 		int total_written = syscall(SYS_write,(int)fd,char_ptr,left_to_write);
 		if(total_written<0){
@@ -31,7 +31,7 @@ int write_file(const char *path,const char *data){
 static void print_msg(const char *msg,int msg_len){
 	long written_ok = 0;
 	int to_write = msg_len;
-	char *write_ptr = msg;
+	const char *write_ptr = msg;
 	while(to_write>0){
 		written_ok = syscall(SYS_write,1,msg,to_write);
 		if(written_ok<0){
