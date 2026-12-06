@@ -4,7 +4,7 @@
 typedef struct container_config{
 	char **argv;
 	char **envp;
-	//rest go down from here
+	const char *hostname//rest go down from here
 
 }container_config;
 

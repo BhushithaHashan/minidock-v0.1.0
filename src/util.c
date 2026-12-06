@@ -5,6 +5,7 @@
 #include <fcntl.h>
 #include <stdio.h>
 #include <unistd.h>
+#include <stdarg.h>
 
 int write_file(const char *path,const char *data){
 	long fd = syscall(SYS_openat,AT_FDCWD,path,O_WRONLY,0);
@@ -33,7 +34,7 @@ static void print_msg(const char *msg,int msg_len){
 	char *write_ptr = msg;
 	while(to_write>0){
 		written_ok = syscall(SYS_write,1,msg,to_write);
-		if(total_written<0){
+		if(written_ok<0){
 			if(errno==EINTR)continue;
 			return;
 		}
